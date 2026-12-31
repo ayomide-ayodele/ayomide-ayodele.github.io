@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Status HD: Balancing Quality & Accessibility | WhatsApp Case Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #fafaf9;
+            --bg-tertiary: #f5f5f4;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --text-tertiary: #787878;
+            --text-muted: #999999;
+            --border-primary: #e5e5e4;
+            --border-secondary: #eeeeed;
+            --border-subtle: #f0f0ef;
+            --accent: #128C7E;
+            --accent-subtle: #f0f7f6;
+            --accent-muted: #dcebe8;
+            --accent-hover: #0d6b5f;
+            --accent-text: #128C7E;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 10px;
+            --transition-fast: 0.15s ease;
+            --transition-smooth: 0.25s ease;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+            --max-content: 720px;
+            --max-wide: 960px;
+            --max-grid: 1080px;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2.5rem;
+            --spacing-xl: 4rem;
+            --spacing-2xl: 6rem;
+        }
+
+        body.dark-mode {
+            --bg-primary: #1c1c1c;
+            --bg-secondary: #222222;
+            --bg-tertiary: #292929;
+            --text-primary: #e4e4e4;
+            --text-secondary: #b0b0b0;
+            --text-tertiary: #909090;
+            --text-muted: #777777;
+            --border-primary: #383838;
+            --border-secondary: #333333;
+            --border-subtle: #2e2e2e;
+            --accent: #4db6a0;
+            --accent-subtle: #1c2a27;
+            --accent-muted: #253834;
+            --accent-hover: #65c9b5;
+            --accent-text: #4db6a0;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body:not(.light-mode) {
+                --bg-primary: #1c1c1c;
+                --bg-secondary: #222222;
+                --bg-tertiary: #292929;
+                --text-primary: #e4e4e4;
+                --text-secondary: #b0b0b0;
+                --text-tertiary: #909090;
+                --text-muted: #777777;
+                --border-primary: #383838;
+                --border-secondary: #333333;
+                --border-subtle: #2e2e2e;
+                --accent: #4db6a0;
+                --accent-subtle: #1c2a27;
+                --accent-muted: #253834;
+                --accent-hover: #65c9b5;
+                --accent-text: #4db6a0;
+                --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+                --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color var(--transition-smooth), color var(--transition-smooth);
+            min-height: 100vh;
+            overflow-x: hidden;
+            max-width: 100vw;
+            position: relative;
+        }
+
+        img, svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* TOP BAR */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            height: 52px;
+            display: flex;
+            align-items: center;
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .top-bar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: var(--max-grid);
+            margin: 0 auto;
+            padding: 0 clamp(1rem, 3vw, 2rem);
+            height: 100%;
+            min-width: 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: clamp(0.8rem, 1.2vw, 0.875rem);
+            font-weight: 500;
+            transition: color var(--transition-fast);
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: 0;
+        }
+
+        .back-link:hover {
+            color: var(--accent-text);
+        }
+
+        .back-link svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            transition: transform var(--transition-fast);
+        }
+
+        .back-link:hover svg {
+            transform: translateX(-2px);
+        }
+
+        .back-link .back-text {
+            display: inline;
+        }
+
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+            min-width: 0;
+        }
+
+        .theme-toggle-desktop {
+            background: none;
+            border: 1px solid var(--border-secondary);
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 7px;
+            border-radius: var(--radius-sm);
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .theme-toggle-desktop:hover {
+            color: var(--text-primary);
+            border-color: var(--border-primary);
+            background: var(--bg-tertiary);
+        }
+
+        .theme-toggle-desktop svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .hamburger-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-secondary);
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 7px;
+            border-radius: var(--radius-sm);
+            width: 34px;
+            height: 34px;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .hamburger-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--border-primary);
+            background: var(--bg-tertiary);
+        }
+
+        .hamburger-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* MOBILE MENU */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 52px;
+            right: 0;
+            width: 260px;
+            max-width: 100vw;
+            background: var(--bg-primary);
+            border-left: 1px solid var(--border-primary);
+            border-bottom: 1px solid var(--border-primary);
+            box-shadow: var(--shadow-md);
+            z-index: 999;
+            flex-direction: column;
+            padding: 1rem 0;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            max-height: calc(100vh - 52px);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: background var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .mobile-menu a:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .mobile-menu .mobile-theme-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            gap: 10px;
+            transition: background var(--transition-fast);
+            font-family: var(--font-sans);
+        }
+
+        .mobile-menu .mobile-theme-toggle:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .mobile-menu .mobile-theme-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* CASE NAV (desktop) */
+        .case-nav {
+            position: sticky;
+            top: 52px;
+            z-index: 998;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .case-nav-inner {
+            max-width: var(--max-grid);
+            margin: 0 auto;
+            padding: 0 clamp(1rem, 3vw, 2rem);
+            display: flex;
+            gap: 0;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            min-width: 0;
+        }
+
+        .case-nav-inner::-webkit-scrollbar {
+            display: none;
+        }
+
+        .case-nav-link {
+            display: inline-block;
+            padding: 14px 18px;
+            text-decoration: none;
+            color: var(--text-tertiary);
+            font-size: clamp(0.78rem, 1.1vw, 0.85rem);
+            font-weight: 500;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: all var(--transition-fast);
+            letter-spacing: -0.01em;
+            position: relative;
+            top: 1px;
+            flex-shrink: 0;
+        }
+
+        .case-nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .case-nav-link.active {
+            color: var(--accent-text);
+            border-bottom-color: var(--accent);
+        }
+
+        /* MAIN CONTENT */
+        .page-content {
+            padding-top: 0;
+            min-width: 0;
+        }
+
+        .hero {
+            padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem) clamp(2.5rem, 5vw, 4.5rem);
+            max-width: var(--max-wide);
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border-subtle);
+            min-width: 0;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: clamp(0.75rem, 1vw, 0.8rem);
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--accent-text);
+            margin-bottom: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        .hero h1 {
+            font-family: var(--font-sans);
+            font-size: clamp(1.8rem, 4.5vw, 3rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            margin-bottom: clamp(1rem, 2vw, 1.5rem);
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-serif);
+            font-size: clamp(1rem, 1.6vw, 1.2rem);
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-width: 620px;
+            font-weight: 400;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(1rem, 2vw, 2rem);
+            margin-top: clamp(1.5rem, 3vw, 2.5rem);
+            padding-top: clamp(1rem, 2vw, 1.5rem);
+            border-top: 1px solid var(--border-subtle);
+            min-width: 0;
+        }
+
+        .hero-meta-item {
+            font-size: clamp(0.78rem, 1vw, 0.85rem);
+            color: var(--text-tertiary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            min-width: 0;
+        }
+
+        .hero-meta-item strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .section {
+            padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 3vw, 2rem);
+            max-width: var(--max-wide);
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border-subtle);
+            min-width: 0;
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-alt {
+            background: var(--bg-secondary);
+            max-width: none;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 3vw, 2rem);
+        }
+
+        .section-alt .section-inner {
+            max-width: var(--max-wide);
+            margin: 0 auto;
+            padding: 0;
+            min-width: 0;
+        }
+
+        .section-header {
+            margin-bottom: clamp(2rem, 3.5vw, 2.8rem);
+            min-width: 0;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: clamp(0.7rem, 0.9vw, 0.75rem);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--accent-text);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-sans);
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 0.6rem;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+
+        .section-header p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.6;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .prose-block {
+            margin-bottom: clamp(1.5rem, 2.5vw, 2rem);
+        }
+
+        .prose-block h3 {
+            font-family: var(--font-sans);
+            font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .prose-block p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.9rem, 1.2vw, 1rem);
+            color: var(--text-secondary);
+            line-height: 1.75;
+            margin-bottom: 0.9rem;
+            max-width: 640px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .prose-block ul {
+            list-style: none;
+            padding: 0;
+            margin: 0.75rem 0 1rem;
+            max-width: 620px;
+        }
+
+        .prose-block ul li {
+            font-family: var(--font-serif);
+            font-size: clamp(0.9rem, 1.2vw, 1rem);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            padding: 0.35rem 0 0.35rem 1.4rem;
+            position: relative;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .prose-block ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.85rem;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent-muted);
+            border: 1px solid var(--accent);
+        }
+
+        body.dark-mode .prose-block ul li::before {
+            background: var(--accent-muted);
+            border-color: var(--accent);
+        }
+
+        .bordered-block {
+            border: 1px solid var(--border-primary);
+            border-left: 3px solid var(--accent);
+            padding: clamp(1.2rem, 2vw, 1.8rem);
+            margin-bottom: clamp(1.5rem, 2.5vw, 2rem);
+            background: var(--bg-primary);
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            min-width: 0;
+        }
+
+        .bordered-block h3 {
+            font-family: var(--font-sans);
+            font-size: clamp(1rem, 1.4vw, 1.15rem);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+            margin-bottom: 0.6rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .bordered-block p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.88rem, 1.1vw, 0.95rem);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 0.6rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .bordered-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .bordered-block ul {
+            list-style: none;
+            padding: 0;
+            margin: 0.5rem 0 0;
+        }
+
+        .bordered-block ul li {
+            font-family: var(--font-serif);
+            font-size: clamp(0.88rem, 1.1vw, 0.95rem);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            padding: 0.3rem 0 0.3rem 1.3rem;
+            position: relative;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .bordered-block ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.8rem;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--text-muted);
+        }
+
+        /* RESPONSIVE GRIDS */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(1.5rem, 2vw, 2rem);
+            margin-bottom: 0;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: clamp(1rem, 2vw, 1.5rem);
+            margin-top: clamp(1.5rem, 2.5vw, 2rem);
+        }
+
+        .persona-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(1.2rem, 2vw, 1.8rem);
+            margin-top: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(1rem, 1.8vw, 1.5rem);
+            margin-top: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        .flow-row {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: clamp(1rem, 1.8vw, 1.5rem);
+            margin-top: clamp(1rem, 2vw, 1.5rem);
+            counter-reset: flow-counter;
+        }
+
+        .tradeoff-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(1rem, 1.8vw, 1.5rem);
+            margin-top: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        .stat-item {
+            padding: clamp(1rem, 1.5vw, 1.25rem);
+            border: 1px solid var(--border-secondary);
+            background: var(--bg-primary);
+            text-align: center;
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            min-width: 0;
+        }
+
+        .stat-item .stat-icon {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-text);
+        }
+
+        .stat-item h4 {
+            font-family: var(--font-sans);
+            font-size: clamp(0.85rem, 1.1vw, 0.95rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.01em;
+        }
+
+        .stat-item p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.78rem, 0.95vw, 0.85rem);
+            color: var(--text-tertiary);
+            line-height: 1.5;
+        }
+
+        .persona-item {
+            border: 1px solid var(--border-primary);
+            padding: clamp(1.2rem, 1.8vw, 1.6rem);
+            background: var(--bg-primary);
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            min-width: 0;
+        }
+
+        .persona-item .persona-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            min-width: 0;
+        }
+
+        .persona-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--accent-subtle);
+            color: var(--accent-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            border: 2px solid var(--accent-muted);
+        }
+
+        .persona-head h4 {
+            font-family: var(--font-sans);
+            font-size: clamp(0.9rem, 1.1vw, 1rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin: 0 0 2px;
+            min-width: 0;
+        }
+
+        .persona-head .persona-role {
+            font-size: clamp(0.7rem, 0.85vw, 0.75rem);
+            color: var(--accent-text);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+
+        .persona-detail {
+            margin-bottom: 0.7rem;
+        }
+
+        .persona-detail .detail-label {
+            font-size: clamp(0.7rem, 0.8vw, 0.72rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .persona-detail p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.82rem, 1vw, 0.9rem);
+            color: var(--text-secondary);
+            line-height: 1.55;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .solution-option {
+            border: 1px solid var(--border-primary);
+            padding: clamp(1.2rem, 1.8vw, 1.6rem);
+            background: var(--bg-primary);
+            position: relative;
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            min-width: 0;
+        }
+
+        .solution-option.selected {
+            border-color: var(--accent);
+            border-width: 2px;
+        }
+
+        .solution-option .selected-marker {
+            display: none;
+            position: absolute;
+            top: -10px;
+            right: 16px;
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 3px;
+            z-index: 1;
+        }
+
+        .solution-option.selected .selected-marker {
+            display: block;
+        }
+
+        .solution-option h4 {
+            font-family: var(--font-sans);
+            font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.6rem;
+            padding-right: 60px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .solution-option .option-desc {
+            font-family: var(--font-serif);
+            font-size: clamp(0.82rem, 1vw, 0.9rem);
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-bottom: 1rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .solution-option .pros-label,
+        .solution-option .cons-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.35rem;
+        }
+
+        .solution-option .pros-label {
+            color: var(--accent-text);
+        }
+        .solution-option .cons-label {
+            color: #c0392b;
+            margin-top: 0.8rem;
+        }
+        body.dark-mode .solution-option .cons-label {
+            color: #e57373;
+        }
+
+        .solution-option .pro-item,
+        .solution-option .con-item {
+            font-family: var(--font-serif);
+            font-size: clamp(0.78rem, 0.95vw, 0.85rem);
+            color: var(--text-secondary);
+            line-height: 1.5;
+            padding: 0.2rem 0 0.2rem 1.2rem;
+            position: relative;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .solution-option .pro-item::before {
+            content: '+';
+            position: absolute;
+            left: 0;
+            color: var(--accent-text);
+            font-weight: 600;
+        }
+        .solution-option .con-item::before {
+            content: '–';
+            position: absolute;
+            left: 0;
+            color: #c0392b;
+            font-weight: 600;
+        }
+        body.dark-mode .solution-option .con-item::before {
+            color: #e57373;
+        }
+
+        .flow-item {
+            position: relative;
+            padding: clamp(1rem, 1.5vw, 1.3rem);
+            padding-top: 2.2rem;
+            border: 1px solid var(--border-secondary);
+            background: var(--bg-primary);
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            min-width: 0;
+        }
+
+        .flow-item::before {
+            counter-increment: flow-counter;
+            content: counter(flow-counter);
+            position: absolute;
+            top: -14px;
+            left: 1rem;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-sans);
+            line-height: 1;
+            z-index: 1;
+        }
+
+        .flow-item h4 {
+            font-family: var(--font-sans);
+            font-size: clamp(0.9rem, 1.1vw, 0.95rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.4rem;
+        }
+
+        .flow-item p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.8rem, 0.95vw, 0.87rem);
+            color: var(--text-secondary);
+            line-height: 1.55;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .tradeoff-item {
+            border: 1px solid var(--border-primary);
+            padding: clamp(1.2rem, 1.8vw, 1.6rem);
+            background: var(--bg-primary);
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            min-width: 0;
+        }
+
+        .tradeoff-item h4 {
+            font-family: var(--font-sans);
+            font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+        }
+
+        .tradeoff-item p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.82rem, 1vw, 0.9rem);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .expandable-content {
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .expandable-content.truncated {
+            max-height: 120px;
+            position: relative;
+        }
+
+        .expandable-content.truncated::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(to bottom, transparent, var(--bg-primary));
+            pointer-events: none;
+        }
+
+        body.dark-mode .expandable-content.truncated::after {
+            background: linear-gradient(to bottom, transparent, var(--bg-primary));
+        }
+
+        .bordered-block .expandable-content.truncated::after {
+            background: linear-gradient(to bottom, transparent, var(--bg-primary));
+        }
+        body.dark-mode .bordered-block .expandable-content.truncated::after {
+            background: linear-gradient(to bottom, transparent, var(--bg-primary));
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            background: none;
+            border: none;
+            color: var(--accent-text);
+            font-family: var(--font-sans);
+            font-size: clamp(0.78rem, 0.95vw, 0.82rem);
+            font-weight: 500;
+            cursor: pointer;
+            padding: 6px 0;
+            margin-top: 4px;
+            letter-spacing: -0.01em;
+            transition: color var(--transition-fast);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: transparent;
+        }
+
+        .read-more-btn:hover {
+            color: var(--accent-hover);
+            text-decoration-color: var(--accent-hover);
+        }
+
+        .case-footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            padding: clamp(1.5rem, 2.5vw, 2rem) clamp(1rem, 3vw, 2rem);
+            text-align: center;
+        }
+
+        .case-footer .copyright {
+            font-size: clamp(0.75rem, 0.9vw, 0.8rem);
+            color: var(--text-muted);
+            letter-spacing: -0.01em;
+        }
+
+        /* RESPONSIVE BREAKPOINTS */
+        @media (max-width: 1024px) {
+            .persona-grid,
+            .solution-grid,
+            .tradeoff-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .flow-row {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .back-link .back-text {
+                display: none;
+            }
+
+            .theme-toggle-desktop {
+                display: none;
+            }
+
+            .hamburger-btn {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .case-nav {
+                display: none;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .hero-meta-item {
+                white-space: normal;
+            }
+
+            .stat-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .persona-grid,
+            .solution-grid,
+            .tradeoff-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 4.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stat-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.6rem;
+            }
+
+            .hero h1 {
+                font-size: clamp(1.4rem, 7vw, 1.8rem);
+            }
+
+            .section-header h2 {
+                font-size: clamp(1.2rem, 5vw, 1.5rem);
+            }
+
+            .mobile-menu {
+                width: 100%;
+                right: 0;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
+        .case-nav-link:focus-visible {
+            outline-offset: -2px;
+            border-radius: 0;
+        }
+
+        @media print {
+            .top-bar,
+            .case-nav,
+            .theme-toggle-desktop,
+            .hamburger-btn,
+            .mobile-menu {
+                display: none !important;
+            }
+
+            body {
+                font-size: 12pt;
+                color: #000;
+                background: #fff;
+            }
+
+            .section {
+                page-break-inside: avoid;
+                border-bottom: 1px solid #ccc;
+                padding: 1.5rem 0;
+            }
+
+            .hero {
+                border-bottom: 1px solid #ccc;
+                padding: 1rem 0;
+            }
+
+            .bordered-block,
+            .persona-item,
+            .solution-option,
+            .tradeoff-item,
+            .flow-item,
+            .stat-item {
+                border: 1px solid #ccc;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="top-bar" id="topBar" role="banner">
+        <div class="top-bar-inner">
+            <a href="index.html" class="back-link" aria-label="Back to portfolio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                <span class="back-text">Portfolio</span>
+            </a>
+            <div class="top-bar-actions">
+                <button class="theme-toggle-desktop" id="themeToggleDesktop" aria-label="Toggle theme" title="Toggle theme">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+                <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+        <a href="#overview">Overview</a>
+        <a href="#problem">Problem</a>
+        <a href="#research">Research</a>
+        <a href="#solution">Solution</a>
+        <a href="#tradeoffs">Trade-offs</a>
+        <button class="mobile-theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+    </nav>
+
+    <nav class="case-nav" id="caseNav" aria-label="Case study sections">
+        <div class="case-nav-inner">
+            <a href="#overview" class="case-nav-link active">Overview</a>
+            <a href="#problem" class="case-nav-link">Problem</a>
+            <a href="#research" class="case-nav-link">Research</a>
+            <a href="#solution" class="case-nav-link">Solution</a>
+            <a href="#tradeoffs" class="case-nav-link">Trade-offs</a>
+        </div>
+    </nav>
+
+    <main class="page-content" id="mainContent">
+        <section class="hero" id="overview" aria-labelledby="hero-heading">
+            <p class="hero-label">Product Strategy Case Study</p>
+            <h1 id="hero-heading">Status HD: Balancing Quality &amp; Accessibility</h1>
+            <p class="hero-subtitle">
+                This case study explores how I would approach improving media quality on WhatsApp Status if I were a Product Manager on the team. A hypothetical product exploration focused on thoughtful decision-making under constraints.
+            </p>
+            <div class="hero-meta">
+                <span class="hero-meta-item"><strong>Product:</strong> WhatsApp Status</span>
+                <span class="hero-meta-item"><strong>Focus:</strong> Media Quality &amp; UX</span>
+                <span class="hero-meta-item"><strong>Type:</strong> Hypothetical PM Exploration</span>
+            </div>
+        </section>
+
+        <section class="section" id="problem" aria-labelledby="problem-heading">
+            <div class="section-header">
+                <p class="section-tag">Problem Analysis</p>
+                <h2 id="problem-heading">The Compression Quality Trade-off</h2>
+                <p>
+                    WhatsApp Status media experiences noticeable compression that impacts users who rely on visual quality for expression or professional use.
+                </p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="bordered-block">
+                    <h3>Problem Statement</h3>
+                    <div class="expandable-content truncated" id="content-1">
+                        <p>The scale of this issue is substantial. WhatsApp Status is used by 500 million people daily, making it one of the most-viewed features on the platform. Independent technical analysis confirms that WhatsApp compresses standard images to approximately 1600 × 1052 pixels, reducing file sizes by up to 99.6% compared to original camera files.</p>
+                        <p>This level of compression creates visible quality degradation that impacts 200+ million businesses now using WhatsApp for customer engagement. When 72.4% of consumers are more likely to purchase from brands that offer messaging, degraded visuals represent a direct business impact.</p>
+                        <p>The current approach prioritizes universal accessibility at the expense of visual fidelity for users who value quality.</p>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleReadMore('content-1', this)" aria-expanded="false">Read more</button>
+                </div>
+
+                <div class="bordered-block">
+                    <h3>Why This Problem Matters</h3>
+                    <div class="expandable-content truncated" id="content-2">
+                        <p>Consumer expectations around visual quality are shifting rapidly. According to Meta-commissioned research across 22 global markets with 11,056 respondents:</p>
+                        <ul>
+                            <li>72.4% of consumers are more likely to purchase from brands that offer messaging</li>
+                            <li>74.6% trust a business more when they can exchange messages with it</li>
+                            <li>66.8% feel frustrated when messaging isn't offered as a contact option</li>
+                        </ul>
+                        <p>For the 1.3+ million verified companies using WhatsApp Business platforms, image quality directly impacts brand perception. With 69% of consumers more likely to buy after messaging with a business, degraded visuals represent a competitive disadvantage against platforms offering higher quality sharing.</p>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleReadMore('content-2', this)" aria-expanded="false">Read more</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-alt" id="research" aria-labelledby="research-heading">
+            <div class="section-inner">
+                <div class="section-header">
+                    <p class="section-tag">User Understanding</p>
+                    <h2 id="research-heading">User Research &amp; Assumptions</h2>
+                    <p>
+                        Based on observable behavior and public knowledge, these user insights inform the solution approach.
+                    </p>
+                </div>
+
+                <div class="persona-grid">
+                    <div class="persona-item">
+                        <div class="persona-head">
+                            <div class="persona-avatar" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><circle cx="8.5" cy="8.5" r="2.5"/><path d="M2 14l6-4 4 3 6-5 4 3v8H2z"/></svg>
+                            </div>
+                            <div>
+                                <h4>Visual Creators</h4>
+                                <p class="persona-role">Quality Sensitive Users</p>
+                            </div>
+                        </div>
+                        <div class="persona-detail">
+                            <p class="detail-label">Assumed Need</p>
+                            <p>Share moments with clarity and detail preservation</p>
+                        </div>
+                        <div class="persona-detail">
+                            <p class="detail-label">Behavior Signal</p>
+                            <p>Use multiple platforms for different quality needs</p>
+                        </div>
+                        <div class="persona-detail">
+                            <p class="detail-label">Value Proposition</p>
+                            <p>Choice to optimize for quality when it matters</p>
+                        </div>
+                    </div>
+
+                    <div class="persona-item">
+                        <div class="persona-head">
+                            <div class="persona-avatar" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10h10M7 14h6"/></svg>
+                            </div>
+                            <div>
+                                <h4>Small Businesses</h4>
+                                <p class="persona-role">Professional Users</p>
+                            </div>
+                        </div>
+                        <div class="persona-detail">
+                            <p class="detail-label">Assumed Need</p>
+                            <p>Present products/services clearly to build trust</p>
+                        </div>
+                        <div class="persona-detail">
+                            <p class="detail-label">Behavior Signal</p>
+                            <p>Value WhatsApp's reach but compromise on presentation quality</p>
+                        </div>
+                        <div class="persona-detail">
+                            <p class="detail-label">Value Proposition</p>
+                            <p>Professional presentation within existing workflows</p>
+                        </div>
+                    </div>
+
+                    <div class="persona-item">
+                        <div class="persona-head">
+                            <div class="persona-avatar" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>
+                            </div>
+                            <div>
+                                <h4>Data-Conscious Users</h4>
+                                <p class="persona-role">Accessibility First</p>
+                            </div>
+                        </div>
+                        <div class="persona-detail">
+                            <p class="detail-label">Assumed Need</p>
+                            <p>Predictable data usage and reliable performance</p>
+                        </div>
+                        <div class="persona-detail">
+                            <p class="detail-label">Behavior Signal</p>
+                            <p>Prioritize speed and cost over maximum quality</p>
+                        </div>
+                        <div class="persona-detail">
+                            <p class="detail-label">Design Requirement</p>
+                            <p>Clear defaults that protect against unintended data usage</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bordered-block" style="margin-top: clamp(1.5rem, 2.5vw, 2rem);">
+                    <h3>Goal &amp; Success Indicators</h3>
+                    <p style="margin-bottom:0;">Rather than focusing on specific KPIs, success would be measured through proxy indicators:</p>
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <div class="stat-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
+                            </div>
+                            <h4>User Satisfaction</h4>
+                            <p>Improved sentiment around Status media quality</p>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="9" x2="15" y2="9"/></svg>
+                            </div>
+                            <h4>Reduced Complaints</h4>
+                            <p>Fewer quality-related issues reported</p>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><circle cx="8.5" cy="8.5" r="2.5"/><path d="M2 14l6-4 4 3 6-5 4 3v8H2z"/></svg>
+                            </div>
+                            <h4>Confidence in Sharing</h4>
+                            <p>Increased comfort sharing visual content</p>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            </div>
+                            <h4>Performance Maintained</h4>
+                            <p>No degradation to accessibility or speed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="solution" aria-labelledby="solution-heading">
+            <div class="section-header">
+                <p class="section-tag">Solution Design</p>
+                <h2 id="solution-heading">Solution Exploration</h2>
+                <p>
+                    Evaluating different approaches to balance quality improvements with WhatsApp's core principles.
+                </p>
+            </div>
+
+            <div class="solution-grid">
+                <div class="solution-option">
+                    <h4>Option A: Maintain Status Quo</h4>
+                    <p class="option-desc">Continue universal compression for all Status media.</p>
+                    <p class="pros-label">Pros</p>
+                    <p class="pro-item">Consistent experience across all users</p>
+                    <p class="pro-item">Minimal infrastructure complexity</p>
+                    <p class="pro-item">Strong performance in low-bandwidth regions</p>
+                    <p class="cons-label">Cons</p>
+                    <p class="con-item">Does not address quality concerns</p>
+                    <p class="con-item">Limits expressive and professional use cases</p>
+                </div>
+
+                <div class="solution-option">
+                    <h4>Option B: Network-Adaptive Quality</h4>
+                    <p class="option-desc">Automatic quality adjustment based on connection.</p>
+                    <p class="pros-label">Pros</p>
+                    <p class="pro-item">Optimized experience without user action</p>
+                    <p class="pro-item">Efficient data usage through automation</p>
+                    <p class="cons-label">Cons</p>
+                    <p class="con-item">Unpredictable outcomes for users</p>
+                    <p class="con-item">Lack of user control over final quality</p>
+                </div>
+
+                <div class="solution-option selected">
+                    <span class="selected-marker">Selected</span>
+                    <h4>Option C: HD Toggle for Status</h4>
+                    <p class="option-desc">Optional higher quality with clear user control and education.</p>
+                    <p class="pros-label">Pros</p>
+                    <p class="pro-item">User control when quality matters</p>
+                    <p class="pro-item">Preserves WhatsApp's accessibility principles</p>
+                    <p class="pro-item">Aligns with user expectations from other platforms</p>
+                    <p class="cons-label">Cons</p>
+                    <p class="con-item">Added complexity to upload flow</p>
+                    <p class="con-item">Infrastructure costs for higher quality storage</p>
+                </div>
+            </div>
+
+            <div class="bordered-block" style="margin-top: clamp(1.5rem, 2.5vw, 2rem);">
+                <h3>Proposed Solution: Status HD Toggle</h3>
+                <p>The selected approach introduces an optional HD toggle during Status upload with several key considerations:</p>
+
+                <div class="flow-row">
+                    <div class="flow-item">
+                        <h4>Optional Toggle</h4>
+                        <p>Clear HD option during media selection, defaulting to standard quality to protect data-conscious users.</p>
+                    </div>
+                    <div class="flow-item">
+                        <h4>Data Transparency</h4>
+                        <p>Explicit warnings about increased data usage before posting HD content, with estimates for different media types.</p>
+                    </div>
+                    <div class="flow-item">
+                        <h4>Smart Defaults</h4>
+                        <p>Context-aware suggestions based on network conditions, with protective measures for cellular connections.</p>
+                    </div>
+                    <div class="flow-item">
+                        <h4>User Choice</h4>
+                        <p>No forced upgrades—the decision remains with users based on their specific needs and constraints.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-alt" id="tradeoffs" aria-labelledby="tradeoffs-heading">
+            <div class="section-inner">
+                <div class="section-header">
+                    <p class="section-tag">Product Thinking</p>
+                    <h2 id="tradeoffs-heading">Trade-offs &amp; Design Principles</h2>
+                    <p>
+                        Acknowledging constraints and explaining how the solution balances competing priorities.
+                    </p>
+                </div>
+
+                <div class="tradeoff-grid">
+                    <div class="tradeoff-item">
+                        <h4>Data Costs in Emerging Markets</h4>
+                        <p>The solution prioritizes clear education and defaults to prevent unintended data charges for users on limited plans. HD remains an explicit choice rather than an automatic upgrade.</p>
+                    </div>
+                    <div class="tradeoff-item">
+                        <h4>Infrastructure Scalability</h4>
+                        <p>Higher quality media increases storage and delivery costs. The optional nature of HD allows for controlled scaling based on actual adoption rather than universal deployment.</p>
+                    </div>
+                    <div class="tradeoff-item">
+                        <h4>Predictable Performance</h4>
+                        <p>Maintaining consistent performance across devices and networks requires careful engineering. The solution isolates HD processing to minimize impact on core messaging performance.</p>
+                    </div>
+                </div>
+
+                <div class="bordered-block" style="margin-top: clamp(1.5rem, 2.5vw, 2rem);">
+                    <h3>Design Principles</h3>
+                    <div class="expandable-content truncated" id="content-design">
+                        <p>This approach is guided by several principles that reflect WhatsApp's product philosophy:</p>
+                        <ul>
+                            <li><strong>Choice with Education:</strong> Users can choose higher quality but are informed of the implications</li>
+                            <li><strong>Progressive Disclosure:</strong> Advanced options are available but not forced upon users</li>
+                            <li><strong>Context Awareness:</strong> The interface adapts to network conditions and user behavior patterns</li>
+                            <li><strong>Incremental Improvement:</strong> Builds upon existing patterns rather than reinventing workflows</li>
+                        </ul>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleReadMore('content-design', this)" aria-expanded="false">Read more</button>
+                </div>
+
+                <div class="bordered-block" style="margin-top: 1.5rem;">
+                    <h3>Conclusion</h3>
+                    <div class="expandable-content truncated" id="content-conclusion">
+                        <p>This solution demonstrates product thinking under constraints: it addresses a real user need without compromising WhatsApp's core commitment to accessibility. By introducing intentional choice where quality matters most, while maintaining protective defaults for data-sensitive users, it represents a balanced approach to product evolution.</p>
+                        <p>The Status HD toggle doesn't aim to replace WhatsApp's compression-first philosophy, but rather to extend it with thoughtful optionality—acknowledging that different users have different needs, even within the same platform.</p>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleReadMore('content-conclusion', this)" aria-expanded="false">Read more</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="case-footer" role="contentinfo">
+        <p class="copyright">&copy; <span id="currentYear"></span> Ayomide Ayodele. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const body = document.body;
+        const themeToggleDesktop = document.getElementById('themeToggleDesktop');
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        function getPreferredTheme() {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark') return 'dark';
+            if (saved === 'light') return 'light';
+            if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+            return 'light';
+        }
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+                body.classList.remove('light-mode');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        applyTheme(getPreferredTheme());
+
+        function toggleTheme() {
+            const isDark = body.classList.contains('dark-mode');
+            applyTheme(isDark ? 'light' : 'dark');
+        }
+
+        themeToggleDesktop.addEventListener('click', toggleTheme);
+        mobileThemeToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleTheme();
+        });
+
+        hamburgerBtn.addEventListener('click', () => {
+            const expanded = hamburgerBtn.getAttribute('aria-expanded') === 'true';
+            hamburgerBtn.setAttribute('aria-expanded', !expanded);
+            mobileMenu.classList.toggle('open');
+            if (!expanded) {
+                mobileMenu.querySelector('a')?.focus();
+            }
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && e.target !== hamburgerBtn && !hamburgerBtn.contains(e.target)) {
+                mobileMenu.classList.remove('open');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.case-nav-link');
+        const caseNav = document.getElementById('caseNav');
+
+        function updateActiveNav() {
+            if (window.innerWidth < 768) return;
+            let currentId = '';
+            const navHeight = caseNav ? caseNav.offsetHeight + 52 : 52;
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - navHeight - 20;
+                if (window.scrollY >= sectionTop) {
+                    currentId = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const navHeight = caseNav ? caseNav.offsetHeight + 52 : 52;
+                    const top = target.offsetTop - navHeight;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        window.toggleReadMore = function(contentId, btn) {
+            const content = document.getElementById(contentId);
+            const isTruncated = content.classList.contains('truncated');
+            if (isTruncated) {
+                content.classList.remove('truncated');
+                btn.textContent = 'Read less';
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                content.classList.add('truncated');
+                btn.textContent = 'Read more';
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        };
+
+        function updateExpandableFades() {
+            document.querySelectorAll('.expandable-content.truncated').forEach(el => {
+                el.style.display = 'none';
+                el.offsetHeight;
+                el.style.display = '';
+            });
+        }
+        window.addEventListener('resize', updateExpandableFades, { passive: true });
+    </script>
+</body>
+</html>

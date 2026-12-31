@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>LUMIT | AI-Powered Theory Answer Training | Product Case Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #fafaf9;
+            --bg-tertiary: #f5f5f4;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --text-tertiary: #787878;
+            --text-muted: #999999;
+            --border-primary: #e5e5e4;
+            --border-secondary: #eeeeed;
+            --border-subtle: #f0f0ef;
+            --accent: #5C4DB0;
+            --accent-subtle: #f6f4fc;
+            --accent-muted: #e8e4f5;
+            --accent-hover: #4A3D8F;
+            --accent-text: #5C4DB0;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 10px;
+            --transition-fast: 0.15s ease;
+            --transition-smooth: 0.25s ease;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+            --max-content: 720px;
+            --max-wide: 960px;
+            --max-grid: 1080px;
+        }
+
+        body.dark-mode {
+            --bg-primary: #1c1c1c;
+            --bg-secondary: #222222;
+            --bg-tertiary: #292929;
+            --text-primary: #e4e4e4;
+            --text-secondary: #b0b0b0;
+            --text-tertiary: #909090;
+            --text-muted: #777777;
+            --border-primary: #383838;
+            --border-secondary: #333333;
+            --border-subtle: #2e2e2e;
+            --accent: #8B7EC8;
+            --accent-subtle: #1e1b2e;
+            --accent-muted: #2a2640;
+            --accent-hover: #9D92D4;
+            --accent-text: #8B7EC8;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body:not(.light-mode) {
+                --bg-primary: #1c1c1c;
+                --bg-secondary: #222222;
+                --bg-tertiary: #292929;
+                --text-primary: #e4e4e4;
+                --text-secondary: #b0b0b0;
+                --text-tertiary: #909090;
+                --text-muted: #777777;
+                --border-primary: #383838;
+                --border-secondary: #333333;
+                --border-subtle: #2e2e2e;
+                --accent: #8B7EC8;
+                --accent-subtle: #1e1b2e;
+                --accent-muted: #2a2640;
+                --accent-hover: #9D92D4;
+                --accent-text: #8B7EC8;
+                --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+                --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color var(--transition-smooth), color var(--transition-smooth);
+            min-height: 100vh;
+            overflow-x: hidden;
+            max-width: 100vw;
+            position: relative;
+        }
+
+        img,
+        svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            height: 52px;
+            display: flex;
+            align-items: center;
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .top-bar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: var(--max-grid);
+            margin: 0 auto;
+            padding: 0 clamp(1rem, 3vw, 2rem);
+            height: 100%;
+            min-width: 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: clamp(0.8rem, 1.2vw, 0.875rem);
+            font-weight: 500;
+            transition: color var(--transition-fast);
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: 0;
+        }
+
+        .back-link:hover {
+            color: var(--accent-text);
+        }
+
+        .back-link svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            transition: transform var(--transition-fast);
+        }
+
+        .back-link:hover svg {
+            transform: translateX(-2px);
+        }
+
+        .back-link .back-text {
+            display: inline;
+        }
+
+        .top-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+            min-width: 0;
+        }
+
+        .theme-toggle-desktop {
+            background: none;
+            border: 1px solid var(--border-secondary);
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 7px;
+            border-radius: var(--radius-sm);
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .theme-toggle-desktop:hover {
+            color: var(--text-primary);
+            border-color: var(--border-primary);
+            background: var(--bg-tertiary);
+        }
+
+        .theme-toggle-desktop svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .hamburger-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-secondary);
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 7px;
+            border-radius: var(--radius-sm);
+            width: 34px;
+            height: 34px;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .hamburger-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--border-primary);
+            background: var(--bg-tertiary);
+        }
+
+        .hamburger-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 52px;
+            right: 0;
+            width: 260px;
+            max-width: 100vw;
+            background: var(--bg-primary);
+            border-left: 1px solid var(--border-primary);
+            border-bottom: 1px solid var(--border-primary);
+            box-shadow: var(--shadow-md);
+            z-index: 999;
+            flex-direction: column;
+            padding: 1rem 0;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            max-height: calc(100vh - 52px);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: background var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .mobile-menu a:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .mobile-menu .mobile-theme-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            gap: 0;
+            transition: background var(--transition-fast);
+            font-family: var(--font-sans);
+        }
+
+        .mobile-menu .mobile-theme-toggle:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .mobile-menu .mobile-theme-toggle svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .case-nav {
+            position: sticky;
+            top: 52px;
+            z-index: 998;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .case-nav-inner {
+            max-width: var(--max-grid);
+            margin: 0 auto;
+            padding: 0 clamp(1rem, 3vw, 2rem);
+            display: flex;
+            gap: 0;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            min-width: 0;
+        }
+
+        .case-nav-inner::-webkit-scrollbar {
+            display: none;
+        }
+
+        .case-nav-link {
+            display: inline-block;
+            padding: 14px 18px;
+            text-decoration: none;
+            color: var(--text-tertiary);
+            font-size: clamp(0.78rem, 1.1vw, 0.85rem);
+            font-weight: 500;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: all var(--transition-fast);
+            letter-spacing: -0.01em;
+            position: relative;
+            top: 1px;
+            flex-shrink: 0;
+        }
+
+        .case-nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .case-nav-link.active {
+            color: var(--accent-text);
+            border-bottom-color: var(--accent);
+        }
+
+        .page-content {
+            padding-top: 0;
+            min-width: 0;
+        }
+
+        .hero {
+            padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem) clamp(2.5rem, 5vw, 4.5rem);
+            max-width: var(--max-wide);
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border-subtle);
+            min-width: 0;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: clamp(0.75rem, 1vw, 0.8rem);
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--accent-text);
+            margin-bottom: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        .hero h1 {
+            font-family: var(--font-sans);
+            font-size: clamp(1.8rem, 4.5vw, 3rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            margin-bottom: clamp(1rem, 2vw, 1.5rem);
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-serif);
+            font-size: clamp(1rem, 1.6vw, 1.2rem);
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-width: 620px;
+            font-weight: 400;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(1rem, 2vw, 2rem);
+            margin-top: clamp(1.5rem, 3vw, 2.5rem);
+            padding-top: clamp(1rem, 2vw, 1.5rem);
+            border-top: 1px solid var(--border-subtle);
+            min-width: 0;
+        }
+
+        .hero-meta-item {
+            font-size: clamp(0.78rem, 1vw, 0.85rem);
+            color: var(--text-tertiary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            min-width: 0;
+        }
+
+        .hero-meta-item strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .section {
+            padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 3vw, 2rem);
+            max-width: var(--max-wide);
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border-subtle);
+            min-width: 0;
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-alt {
+            background: var(--bg-secondary);
+            max-width: none;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 3vw, 2rem);
+        }
+
+        .section-alt .section-inner {
+            max-width: var(--max-wide);
+            margin: 0 auto;
+            padding: 0;
+            min-width: 0;
+        }
+
+        .section-header {
+            margin-bottom: clamp(2rem, 3.5vw, 2.8rem);
+            min-width: 0;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: clamp(0.7rem, 0.9vw, 0.75rem);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--accent-text);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-sans);
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 0.6rem;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+
+        .section-header p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.6;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .prose-block {
+            margin-bottom: clamp(1.5rem, 2.5vw, 2rem);
+        }
+
+        .prose-block h3 {
+            font-family: var(--font-sans);
+            font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .prose-block p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.9rem, 1.2vw, 1rem);
+            color: var(--text-secondary);
+            line-height: 1.75;
+            margin-bottom: 0.9rem;
+            max-width: 640px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .prose-block ul {
+            list-style: none;
+            padding: 0;
+            margin: 0.75rem 0 1rem;
+            max-width: 620px;
+        }
+
+        .prose-block ul li {
+            font-family: var(--font-serif);
+            font-size: clamp(0.9rem, 1.2vw, 1rem);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            padding: 0.35rem 0 0.35rem 1.4rem;
+            position: relative;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .prose-block ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.85rem;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent-muted);
+            border: 1px solid var(--accent);
+        }
+
+        .bordered-block {
+            border: 1px solid var(--border-primary);
+            border-left: 3px solid var(--accent);
+            padding: clamp(1.2rem, 2vw, 1.8rem);
+            margin-bottom: clamp(1.5rem, 2.5vw, 2rem);
+            background: var(--bg-primary);
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            min-width: 0;
+        }
+
+        .bordered-block h3 {
+            font-family: var(--font-sans);
+            font-size: clamp(1rem, 1.4vw, 1.15rem);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+            margin-bottom: 0.6rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .bordered-block p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.88rem, 1.1vw, 0.95rem);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 0.6rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .bordered-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .bordered-block ul {
+            list-style: none;
+            padding: 0;
+            margin: 0.5rem 0 0;
+        }
+
+        .bordered-block ul li {
+            font-family: var(--font-serif);
+            font-size: clamp(0.88rem, 1.1vw, 0.95rem);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            padding: 0.3rem 0 0.3rem 1.3rem;
+            position: relative;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .bordered-block ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.8rem;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--text-muted);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(1.5rem, 2vw, 2rem);
+            margin-bottom: 0;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: clamp(1rem, 2vw, 1.5rem);
+            margin-top: clamp(1.5rem, 2.5vw, 2rem);
+        }
+
+        .persona-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(1.2rem, 2vw, 1.8rem);
+            margin-top: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(1rem, 1.8vw, 1.5rem);
+            margin-top: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        .principle-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(1rem, 1.8vw, 1.5rem);
+            margin-top: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        .flow-row {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: clamp(1rem, 1.8vw, 1.5rem);
+            margin-top: clamp(1rem, 2vw, 1.5rem);
+            counter-reset: flow-counter;
+        }
+
+        .tradeoff-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(1rem, 1.8vw, 1.5rem);
+            margin-top: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        .stat-item {
+            padding: clamp(1rem, 1.5vw, 1.25rem);
+            border: 1px solid var(--border-secondary);
+            background: var(--bg-primary);
+            text-align: center;
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            min-width: 0;
+        }
+
+        .stat-item .stat-icon {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-text);
+        }
+
+        .stat-item h4 {
+            font-family: var(--font-sans);
+            font-size: clamp(0.85rem, 1.1vw, 0.95rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.01em;
+        }
+
+        .stat-item p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.78rem, 0.95vw, 0.85rem);
+            color: var(--text-tertiary);
+            line-height: 1.5;
+        }
+
+        .problem-card {
+            border: 1px solid var(--border-primary);
+            padding: clamp(1.2rem, 1.8vw, 1.6rem);
+            background: var(--bg-primary);
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            min-width: 0;
+        }
+
+        .problem-card .problem-num {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--accent-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-card h4 {
+            font-family: var(--font-sans);
+            font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-card p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.82rem, 1vw, 0.9rem);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .insight-item {
+            border: 1px solid var(--border-primary);
+            padding: clamp(1.2rem, 1.8vw, 1.6rem);
+            background: var(--bg-primary);
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            min-width: 0;
+        }
+
+        .insight-item h4 {
+            font-family: var(--font-sans);
+            font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+        }
+
+        .insight-item p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.82rem, 1vw, 0.9rem);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .principle-item {
+            border: 1px solid var(--border-primary);
+            border-left: 3px solid var(--accent);
+            padding: clamp(1.2rem, 1.8vw, 1.6rem);
+            background: var(--bg-primary);
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            min-width: 0;
+        }
+
+        .principle-item h4 {
+            font-family: var(--font-sans);
+            font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+        }
+
+        .principle-item p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.82rem, 1vw, 0.9rem);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .persona-item {
+            border: 1px solid var(--border-primary);
+            padding: clamp(1.2rem, 1.8vw, 1.6rem);
+            background: var(--bg-primary);
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            min-width: 0;
+        }
+
+        .persona-item .persona-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            min-width: 0;
+        }
+
+        .persona-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--accent-subtle);
+            color: var(--accent-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            border: 2px solid var(--accent-muted);
+        }
+
+        .persona-head h4 {
+            font-family: var(--font-sans);
+            font-size: clamp(0.9rem, 1.1vw, 1rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin: 0 0 2px;
+            min-width: 0;
+        }
+
+        .persona-head .persona-role {
+            font-size: clamp(0.7rem, 0.85vw, 0.75rem);
+            color: var(--accent-text);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+
+        .persona-detail {
+            margin-bottom: 0.7rem;
+        }
+
+        .persona-detail .detail-label {
+            font-size: clamp(0.7rem, 0.8vw, 0.72rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .persona-detail p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.82rem, 1vw, 0.9rem);
+            color: var(--text-secondary);
+            line-height: 1.55;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .tradeoff-item {
+            border: 1px solid var(--border-primary);
+            padding: clamp(1.2rem, 1.8vw, 1.6rem);
+            background: var(--bg-primary);
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            min-width: 0;
+        }
+
+        .tradeoff-item h4 {
+            font-family: var(--font-sans);
+            font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+        }
+
+        .tradeoff-item p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.82rem, 1vw, 0.9rem);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .flow-item {
+            position: relative;
+            padding: clamp(1rem, 1.5vw, 1.3rem);
+            padding-top: 2.2rem;
+            border: 1px solid var(--border-secondary);
+            background: var(--bg-primary);
+            transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+            min-width: 0;
+        }
+
+        .flow-item::before {
+            counter-increment: flow-counter;
+            content: counter(flow-counter);
+            position: absolute;
+            top: -14px;
+            left: 1rem;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-sans);
+            line-height: 1;
+            z-index: 1;
+        }
+
+        .flow-item h4 {
+            font-family: var(--font-sans);
+            font-size: clamp(0.9rem, 1.1vw, 0.95rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.4rem;
+        }
+
+        .flow-item p {
+            font-family: var(--font-serif);
+            font-size: clamp(0.8rem, 0.95vw, 0.87rem);
+            color: var(--text-secondary);
+            line-height: 1.55;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .expandable-content {
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .expandable-content.truncated {
+            max-height: 120px;
+            position: relative;
+        }
+
+        .expandable-content.truncated::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(to bottom, transparent, var(--bg-primary));
+            pointer-events: none;
+        }
+
+        body.dark-mode .expandable-content.truncated::after {
+            background: linear-gradient(to bottom, transparent, var(--bg-primary));
+        }
+
+        .bordered-block .expandable-content.truncated::after {
+            background: linear-gradient(to bottom, transparent, var(--bg-primary));
+        }
+        body.dark-mode .bordered-block .expandable-content.truncated::after {
+            background: linear-gradient(to bottom, transparent, var(--bg-primary));
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            background: none;
+            border: none;
+            color: var(--accent-text);
+            font-family: var(--font-sans);
+            font-size: clamp(0.78rem, 0.95vw, 0.82rem);
+            font-weight: 500;
+            cursor: pointer;
+            padding: 6px 0;
+            margin-top: 4px;
+            letter-spacing: -0.01em;
+            transition: color var(--transition-fast);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: transparent;
+        }
+
+        .read-more-btn:hover {
+            color: var(--accent-hover);
+            text-decoration-color: var(--accent-hover);
+        }
+
+        .case-footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            padding: clamp(1.5rem, 2.5vw, 2rem) clamp(1rem, 3vw, 2rem);
+            text-align: center;
+        }
+
+        .case-footer .copyright {
+            font-size: clamp(0.75rem, 0.9vw, 0.8rem);
+            color: var(--text-muted);
+            letter-spacing: -0.01em;
+        }
+
+        @media (max-width: 1024px) {
+            .persona-grid,
+            .tradeoff-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .flow-row {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .insight-grid,
+            .principle-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .back-link .back-text {
+                display: none;
+            }
+            .theme-toggle-desktop {
+                display: none;
+            }
+            .hamburger-btn {
+                display: flex;
+            }
+            .mobile-menu {
+                display: flex;
+            }
+            .case-nav {
+                display: none;
+            }
+            .problem-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.5rem;
+            }
+            .hero-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .hero-meta-item {
+                white-space: normal;
+            }
+            .stat-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                padding-top: 5rem;
+            }
+
+            .flow-row {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                overflow-y: visible;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+                gap: 0.75rem;
+                padding-bottom: 0.6rem;
+                counter-reset: flow-counter;
+            }
+            .flow-row::-webkit-scrollbar {
+                display: none;
+            }
+            .flow-row .flow-item {
+                flex: 0 0 78%;
+                min-width: 250px;
+                scroll-snap-align: start;
+            }
+
+            .tradeoff-grid {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+                gap: 0.75rem;
+                padding-bottom: 0.6rem;
+            }
+            .tradeoff-grid::-webkit-scrollbar {
+                display: none;
+            }
+            .tradeoff-grid .tradeoff-item {
+                flex: 0 0 78%;
+                min-width: 260px;
+                scroll-snap-align: start;
+            }
+
+            .persona-grid {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+                gap: 0.75rem;
+                padding-bottom: 0.6rem;
+            }
+            .persona-grid::-webkit-scrollbar {
+                display: none;
+            }
+            .persona-grid .persona-item {
+                flex: 0 0 78%;
+                min-width: 260px;
+                scroll-snap-align: start;
+            }
+
+            .problem-grid {
+                gap: 0.5rem;
+            }
+            .insight-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.5rem;
+            }
+            .principle-grid {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            .persona-item {
+                padding: 0.7rem;
+            }
+            .persona-item .persona-head {
+                gap: 8px;
+                margin-bottom: 0.6rem;
+                padding-bottom: 0.6rem;
+                flex-wrap: wrap;
+            }
+            .persona-avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 0.8rem;
+            }
+            .persona-head h4 {
+                font-size: 0.78rem;
+            }
+            .persona-head .persona-role {
+                font-size: 0.65rem;
+                white-space: normal;
+            }
+            .persona-detail {
+                margin-bottom: 0.4rem;
+            }
+            .persona-detail .detail-label {
+                font-size: 0.62rem;
+            }
+            .persona-detail p {
+                font-size: 0.7rem;
+            }
+            .problem-card {
+                padding: 0.7rem;
+            }
+            .problem-card h4 {
+                font-size: 0.78rem;
+            }
+            .problem-card p {
+                font-size: 0.7rem;
+            }
+            .insight-item {
+                padding: 0.7rem;
+            }
+            .insight-item h4 {
+                font-size: 0.78rem;
+            }
+            .insight-item p {
+                font-size: 0.7rem;
+            }
+            .principle-item {
+                padding: 0.7rem;
+            }
+            .principle-item h4 {
+                font-size: 0.78rem;
+            }
+            .principle-item p {
+                font-size: 0.7rem;
+            }
+            .tradeoff-item {
+                padding: 0.7rem;
+            }
+            .tradeoff-item h4 {
+                font-size: 0.78rem;
+            }
+            .tradeoff-item p {
+                font-size: 0.7rem;
+            }
+            .flow-item {
+                padding: 0.7rem;
+                padding-top: 1.8rem;
+            }
+            .flow-item h4 {
+                font-size: 0.78rem;
+            }
+            .flow-item p {
+                font-size: 0.7rem;
+            }
+            .flow-item::before {
+                width: 24px;
+                height: 24px;
+                font-size: 0.7rem;
+                top: -12px;
+                left: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stat-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.6rem;
+            }
+            .hero h1 {
+                font-size: clamp(1.4rem, 7vw, 1.8rem);
+            }
+            .section-header h2 {
+                font-size: clamp(1.2rem, 5vw, 1.5rem);
+            }
+            .mobile-menu {
+                width: 100%;
+                right: 0;
+            }
+            .flow-row .flow-item {
+                flex: 0 0 80%;
+                min-width: 240px;
+            }
+            .tradeoff-grid .tradeoff-item {
+                flex: 0 0 82%;
+                min-width: 250px;
+            }
+            .persona-grid .persona-item {
+                flex: 0 0 82%;
+                min-width: 250px;
+            }
+            .persona-item {
+                padding: 0.5rem;
+            }
+            .persona-avatar {
+                width: 28px;
+                height: 28px;
+                font-size: 0.7rem;
+                border-width: 1px;
+            }
+            .persona-item .persona-head {
+                gap: 5px;
+                margin-bottom: 0.4rem;
+                padding-bottom: 0.4rem;
+            }
+            .persona-head h4 {
+                font-size: 0.7rem;
+            }
+            .persona-head .persona-role {
+                font-size: 0.58rem;
+            }
+            .persona-detail .detail-label {
+                font-size: 0.55rem;
+            }
+            .persona-detail p {
+                font-size: 0.65rem;
+            }
+            .problem-card {
+                padding: 0.5rem;
+            }
+            .problem-card h4 {
+                font-size: 0.7rem;
+            }
+            .problem-card p {
+                font-size: 0.65rem;
+            }
+            .insight-item {
+                padding: 0.5rem;
+            }
+            .insight-item h4 {
+                font-size: 0.7rem;
+            }
+            .insight-item p {
+                font-size: 0.65rem;
+            }
+            .principle-item {
+                padding: 0.5rem;
+            }
+            .principle-item h4 {
+                font-size: 0.7rem;
+            }
+            .principle-item p {
+                font-size: 0.65rem;
+            }
+            .tradeoff-item {
+                padding: 0.5rem;
+            }
+            .tradeoff-item h4 {
+                font-size: 0.7rem;
+            }
+            .tradeoff-item p {
+                font-size: 0.65rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+            .flow-row .flow-item {
+                flex: 0 0 82%;
+                min-width: 220px;
+            }
+            .tradeoff-grid .tradeoff-item {
+                flex: 0 0 84%;
+                min-width: 230px;
+            }
+            .persona-grid .persona-item {
+                flex: 0 0 84%;
+                min-width: 230px;
+            }
+            .persona-item {
+                padding: 0.4rem;
+            }
+            .persona-avatar {
+                width: 24px;
+                height: 24px;
+                font-size: 0.6rem;
+            }
+            .persona-item .persona-head {
+                gap: 3px;
+                margin-bottom: 0.3rem;
+                padding-bottom: 0.3rem;
+            }
+            .persona-head h4 {
+                font-size: 0.65rem;
+            }
+            .persona-head .persona-role {
+                font-size: 0.52rem;
+            }
+            .persona-detail .detail-label {
+                font-size: 0.5rem;
+            }
+            .persona-detail p {
+                font-size: 0.6rem;
+            }
+            .problem-card {
+                padding: 0.4rem;
+            }
+            .problem-card h4 {
+                font-size: 0.65rem;
+            }
+            .problem-card p {
+                font-size: 0.6rem;
+            }
+            .insight-item {
+                padding: 0.4rem;
+            }
+            .insight-item h4 {
+                font-size: 0.65rem;
+            }
+            .insight-item p {
+                font-size: 0.6rem;
+            }
+            .principle-item {
+                padding: 0.4rem;
+            }
+            .principle-item h4 {
+                font-size: 0.65rem;
+            }
+            .principle-item p {
+                font-size: 0.6rem;
+            }
+            .tradeoff-item {
+                padding: 0.4rem;
+            }
+            .tradeoff-item h4 {
+                font-size: 0.65rem;
+            }
+            .tradeoff-item p {
+                font-size: 0.6rem;
+            }
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
+        .case-nav-link:focus-visible {
+            outline-offset: -2px;
+            border-radius: 0;
+        }
+
+        @media print {
+            .top-bar,
+            .case-nav,
+            .theme-toggle-desktop,
+            .hamburger-btn,
+            .mobile-menu {
+                display: none !important;
+            }
+            body {
+                font-size: 12pt;
+                color: #000;
+                background: #fff;
+            }
+            .section {
+                page-break-inside: avoid;
+                border-bottom: 1px solid #ccc;
+                padding: 1.5rem 0;
+            }
+            .hero {
+                border-bottom: 1px solid #ccc;
+                padding: 1rem 0;
+            }
+            .bordered-block,
+            .persona-item,
+            .problem-card,
+            .insight-item,
+            .principle-item,
+            .tradeoff-item,
+            .flow-item,
+            .stat-item {
+                border: 1px solid #ccc;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="top-bar" id="topBar" role="banner">
+        <div class="top-bar-inner">
+            <a href="index.html" class="back-link" aria-label="Back to portfolio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                <span class="back-text">Portfolio</span>
+            </a>
+            <div class="top-bar-actions">
+                <button class="theme-toggle-desktop" id="themeToggleDesktop" aria-label="Toggle theme" title="Toggle theme">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+                <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+        <a href="#overview">Overview</a>
+        <a href="#problem">Problem</a>
+        <a href="#context">Context</a>
+        <a href="#research">Research</a>
+        <a href="#solution">Solution</a>
+        <a href="#tradeoffs">Trade-offs</a>
+        <button class="mobile-theme-toggle" id="mobileThemeToggle" aria-label="Toggle theme">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+    </nav>
+
+    <nav class="case-nav" id="caseNav" aria-label="Case study sections">
+        <div class="case-nav-inner">
+            <a href="#overview" class="case-nav-link active">Overview</a>
+            <a href="#problem" class="case-nav-link">Problem</a>
+            <a href="#context" class="case-nav-link">Context</a>
+            <a href="#research" class="case-nav-link">Research</a>
+            <a href="#solution" class="case-nav-link">Solution</a>
+            <a href="#tradeoffs" class="case-nav-link">Trade-offs</a>
+        </div>
+    </nav>
+
+    <main class="page-content" id="mainContent">
+        <section class="hero" id="overview" aria-labelledby="hero-heading">
+            <p class="hero-label">Product Strategy Case Study</p>
+            <h1 id="hero-heading">LUMIT: AI-Powered Theory Answer Training</h1>
+            <p class="hero-subtitle">
+                An AI-powered theory answer training platform designed to help examination candidates improve how they write and present answers using structured, marking-scheme-aligned feedback.
+            </p>
+            <div class="hero-meta">
+                <span class="hero-meta-item"><strong>Role:</strong> Product Manager / Founder</span>
+                <span class="hero-meta-item"><strong>Focus:</strong> Education &amp; Learning</span>
+                <span class="hero-meta-item"><strong>Status:</strong> Pre-launch</span>
+            </div>
+        </section>
+
+        <section class="section" id="problem" aria-labelledby="problem-heading">
+            <div class="section-header">
+                <p class="section-tag">Overview</p>
+                <h2 id="problem-heading">What LUMIT Addresses</h2>
+                <p>
+                    LUMIT was created around a gap in Nigerian examination preparation. Existing edtech products heavily emphasize objective or multiple-choice practice, while students preparing for written examinations often struggle with how to structure answers, include the expected key points, and use subject-specific terminology.
+                </p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <p class="problem-num">Problem 1</p>
+                    <h4>Knowing the content is not enough</h4>
+                    <p>Students may understand a subject but still struggle to communicate their knowledge in the format examination marking schemes reward. Structured answer writing is a distinct skill that content knowledge alone does not guarantee.</p>
+                </div>
+                <div class="problem-card">
+                    <p class="problem-num">Problem 2</p>
+                    <h4>Theory practice lacks structured feedback</h4>
+                    <p>Students can practice questions, but getting specific feedback on missing points, answer structure, and terminology is difficult without a teacher or marker. Most self-study approaches cannot provide this level of detailed response analysis.</p>
+                </div>
+                <div class="problem-card">
+                    <p class="problem-num">Problem 3</p>
+                    <h4>Existing digital preparation is heavily objective-focused</h4>
+                    <p>Most established Nigerian examination-preparation products emphasize multiple-choice practice, leaving theory answer training underserved. The written-response skill gap remains largely unaddressed by available digital tools.</p>
+                </div>
+                <div class="problem-card">
+                    <p class="problem-num">Problem 4</p>
+                    <h4>Feedback is difficult to scale</h4>
+                    <p>Written answers require detailed review, making repeated personalized feedback difficult to provide consistently and affordably. Teachers face practical limits on how many detailed answer reviews they can complete for individual students.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-alt" id="context" aria-labelledby="context-heading">
+            <div class="section-inner">
+                <div class="section-header">
+                    <p class="section-tag">Learning Context</p>
+                    <h2 id="context-heading">The Examination Landscape</h2>
+                    <p>
+                        Understanding the stakes and structure of the target examinations that shaped LUMIT's product decisions.
+                    </p>
+                </div>
+
+                <div class="prose-block" style="max-width: 680px;">
+                    <h3>Target Users</h3>
+                    <p><strong>Primary:</strong> SS3 students aged approximately 15 to 18 preparing for WAEC or NECO examinations.</p>
+                    <p><strong>Secondary:</strong> WAEC and NECO resit candidates aged approximately 18 to 22 who are returning to examination preparation and need repeated practice with structured feedback.</p>
+                </div>
+
+                <div class="bordered-block" style="max-width: 680px;">
+                    <h3>Why Structured Answer Writing Matters</h3>
+                    <p>WAEC and NECO are high-stakes examinations where students are not only expected to know content but also to communicate answers in ways that align with marking schemes. The 2025 WASSCE candidate population data underscores the scale of this need: a large student population competing for limited tertiary education opportunities, where marginal improvements in theory answer quality can significantly impact overall results.</p>
+                    <p>Marking schemes reward precise terminology, logical structure, and the inclusion of specific key points. Students who understand the subject matter but cannot present it in the expected format often underperform relative to their actual knowledge.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="research" aria-labelledby="research-heading">
+            <div class="section-header">
+                <p class="section-tag">Research &amp; Insights</p>
+                <h2 id="research-heading">Understanding the User</h2>
+                <p>
+                    Research conducted to validate the problem and inform product direction.
+                </p>
+            </div>
+
+            <div class="stat-grid" id="researchStats">
+                <div class="stat-item" id="participantStat">
+                    <div class="stat-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3.1-7 7-7s7 3 7 7"/></svg>
+                    </div>
+                    <h4 id="participantCount" data-target="400" data-suffix="+">400+</h4>
+                    <p>Research participants</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>
+                    </div>
+                    <h4>Primary Groups</h4>
+                    <p>Secondary school and university students</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10h10M7 14h6"/></svg>
+                    </div>
+                    <h4>Methods</h4>
+                    <p>Structured surveys, in-depth interviews, observational study</p>
+                </div>
+            </div>
+
+            <div class="insight-grid" style="margin-top: clamp(2rem, 3vw, 2.5rem);">
+                <div class="insight-item">
+                    <h4>Content knowledge does not predict answer quality</h4>
+                    <p>Students who performed well on multiple-choice assessments often struggled when asked to produce structured written responses to the same topics. The gap between knowing and communicating was consistent across subjects.</p>
+                </div>
+                <div class="insight-item">
+                    <h4>Marking scheme awareness is low</h4>
+                    <p>Many students could not articulate what examiners look for in theory answers. They understood the subject but lacked clarity on how marks are allocated across key points, structure, and terminology.</p>
+                </div>
+                <div class="insight-item">
+                    <h4>Existing digital tools do not fill the gap</h4>
+                    <p>Students who used popular Nigerian exam preparation apps reported heavy reliance on multiple-choice practice modes. Theory answer support, where it existed, was limited to static model answers without personalized feedback.</p>
+                </div>
+                <div class="insight-item">
+                    <h4>Feedback is the most valued but least accessible resource</h4>
+                    <p>Students consistently rated detailed answer feedback as the most helpful form of exam preparation, but also the most difficult to access. Teacher availability, cost of private tutoring, and time constraints were cited as persistent barriers.</p>
+                </div>
+            </div>
+
+            <div class="bordered-block" style="margin-top: clamp(1.5rem, 2.5vw, 2rem); max-width: 680px;">
+                <h3>Product Principles</h3>
+                <p>These principles were derived from the research and guide LUMIT's product decisions:</p>
+                <div class="principle-grid" style="margin-top: 1rem;">
+                    <div class="principle-item">
+                        <h4>Feedback should teach, not just score</h4>
+                        <p>The product should help students understand what was missing and how to improve, rather than simply assigning a grade.</p>
+                    </div>
+                    <div class="principle-item">
+                        <h4>Evaluation should follow the marking scheme</h4>
+                        <p>Feedback should be grounded in the specific marking logic of each question rather than generic AI commentary.</p>
+                    </div>
+                    <div class="principle-item">
+                        <h4>Practice should reflect the examination context</h4>
+                        <p>Timed practice and structured answer writing should help students prepare for the actual conditions they face.</p>
+                    </div>
+                    <div class="principle-item">
+                        <h4>Accessibility matters</h4>
+                        <p>The product should provide useful examination preparation at a price accessible to Nigerian students and families.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-alt" id="solution" aria-labelledby="solution-heading">
+            <div class="section-inner">
+                <div class="section-header">
+                    <p class="section-tag">Solution Design</p>
+                    <h2 id="solution-heading">How LUMIT Works</h2>
+                    <p>
+                        The core product experience: from question selection to structured, actionable feedback.
+                    </p>
+                </div>
+
+                <div class="bordered-block">
+                    <h3>Core Product Workflow</h3>
+                    <p>The student journey through LUMIT is designed to mirror and improve upon real examination practice:</p>
+                    <div class="flow-row" style="counter-reset: flow-counter;">
+                        <div class="flow-item">
+                            <h4>Select Question</h4>
+                            <p>Choose a theory question from the structured, verified question bank aligned to WAEC and NECO syllabi.</p>
+                        </div>
+                        <div class="flow-item">
+                            <h4>Write or Type Answer</h4>
+                            <p>Write the answer on paper and photograph it, or type directly into the application.</p>
+                        </div>
+                        <div class="flow-item">
+                            <h4>OCR &amp; Review</h4>
+                            <p>OCR extracts handwritten text. The student reviews and corrects the extracted content before submission.</p>
+                        </div>
+                        <div class="flow-item">
+                            <h4>AI Evaluation</h4>
+                            <p>The evaluation engine assesses the answer against the specific marking scheme for that question.</p>
+                        </div>
+                        <div class="flow-item">
+                            <h4>Structured Feedback</h4>
+                            <p>Receive score breakdown, present key points, missing key points, structural feedback, and a model answer.</p>
+                        </div>
+                        <div class="flow-item">
+                            <h4>Performance Tracking</h4>
+                            <p>Review subject-level progress over time, identifying strengths and consistent areas for improvement.</p>
+                        </div>
+                        <div class="flow-item">
+                            <h4>Improve &amp; Repeat</h4>
+                            <p>Apply the feedback to subsequent practice attempts, progressively closing the gap between current and target performance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bordered-block" style="margin-top: clamp(1.5rem, 2.5vw, 2rem);">
+                    <h3>Supporting Product Capabilities</h3>
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <div class="stat-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <h4>Timed Practice</h4>
+                            <p>Simulate examination conditions with configurable time limits per question.</p>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10h10M7 14h6"/></svg>
+                            </div>
+                            <h4>Verified Question Bank</h4>
+                            <p>Past questions aligned to WAEC and NECO syllabi with verified marking schemes.</p>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                            </div>
+                            <h4>Progress Tracking</h4>
+                            <p>Monitor improvement across subjects and identify consistent areas of difficulty.</p>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><circle cx="8.5" cy="8.5" r="2.5"/><path d="M2 14l6-4 4 3 6-5 4 3v8H2z"/></svg>
+                            </div>
+                            <h4>Subject Performance History</h4>
+                            <p>Detailed breakdown of performance patterns within and across subjects over time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="tradeoffs" aria-labelledby="tradeoffs-heading">
+            <div class="section-header">
+                <p class="section-tag">Product Thinking</p>
+                <h2 id="tradeoffs-heading">Strategic Trade-offs</h2>
+                <p>
+                    Key product decisions made under resource constraints and how they shaped the product direction.
+                </p>
+            </div>
+
+            <div class="tradeoff-grid">
+                <div class="tradeoff-item">
+                    <h4>Android first</h4>
+                    <p>The initial MVP is focused on Android rather than attempting to launch across every platform immediately. This reflects the device landscape of the target market and allows the team to concentrate engineering resources on a single, high-impact platform.</p>
+                </div>
+                <div class="tradeoff-item">
+                    <h4>Six subjects at launch</h4>
+                    <p>The product starts with six baseline subjects rather than attempting to cover the entire WAEC and NECO curriculum immediately. This enables deeper quality per subject, more thorough marking scheme validation, and faster iteration before expanding the subject catalog.</p>
+                </div>
+                <div class="tradeoff-item">
+                    <h4>Existing AI models instead of building from scratch</h4>
+                    <p>LUMIT uses OCR and existing LLM APIs rather than attempting to build a foundational model. This decision prioritizes evaluation accuracy and product experience over infrastructure ownership, and allows the team to focus on the product layer where differentiation matters most.</p>
+                </div>
+                <div class="tradeoff-item">
+                    <h4>Lean technical execution</h4>
+                    <p>Engineering and specialized technical work are planned through vetted project-based contractors while product direction remains founder-led. This keeps the team structure aligned with the current stage while maintaining quality on critical technical components.</p>
+                </div>
+                <div class="tradeoff-item">
+                    <h4>Accuracy before scale</h4>
+                    <p>AI evaluation accuracy is treated as the most important quality metric, with pre-launch validation against human marker scores required before any public release. The product will not ship until evaluation reliability meets a defined threshold, even if that extends the timeline.</p>
+                </div>
+            </div>
+
+            <div class="bordered-block" style="margin-top: clamp(1.5rem, 2.5vw, 2rem);">
+                <h3>User Scenarios</h3>
+                <div class="persona-grid" style="margin-top: 0;">
+                    <div class="persona-item">
+                        <div class="persona-head">
+                            <div class="persona-avatar" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3.1-7 7-7s7 3 7 7"/></svg>
+                            </div>
+                            <div>
+                                <h4>Secondary School Candidate</h4>
+                                <p class="persona-role">SS3 Student</p>
+                            </div>
+                        </div>
+                        <div class="persona-detail">
+                            <p class="detail-label">Scenario</p>
+                            <p>Preparing for WAEC or NECO and practicing written answers before the examination. Uses LUMIT to build confidence in structuring responses that align with what markers expect.</p>
+                        </div>
+                    </div>
+                    <div class="persona-item">
+                        <div class="persona-head">
+                            <div class="persona-avatar" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3.1-7 7-7s7 3 7 7"/></svg>
+                            </div>
+                            <div>
+                                <h4>Resit Candidate</h4>
+                                <p class="persona-role">Returning Student</p>
+                            </div>
+                        </div>
+                        <div class="persona-detail">
+                            <p class="detail-label">Scenario</p>
+                            <p>Returning to examination preparation after a previous attempt and needing repeated practice with structured feedback to address specific weaknesses identified in prior results.</p>
+                        </div>
+                    </div>
+                    <div class="persona-item">
+                        <div class="persona-head">
+                            <div class="persona-avatar" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div>
+                                <h4>Timed Practice Student</h4>
+                                <p class="persona-role">Exam Readiness</p>
+                            </div>
+                        </div>
+                        <div class="persona-detail">
+                            <p class="detail-label">Scenario</p>
+                            <p>Using timed practice mode to improve both answer quality and speed, learning to allocate examination time effectively across questions while maintaining structured, complete responses.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-alt" id="reflection" aria-labelledby="reflection-heading">
+            <div class="section-inner">
+                <div class="section-header">
+                    <p class="section-tag">Reflection</p>
+                    <h2 id="reflection-heading">What Building LUMIT Taught Me</h2>
+                    <p>
+                        Personal product management reflections from the founder perspective.
+                    </p>
+                </div>
+
+                <div class="bordered-block">
+                    <h3>On Product Ownership</h3>
+                    <div class="expandable-content truncated" id="content-1">
+                        <p>Building LUMIT from the ground up has been a practical education in product ownership that goes far beyond feature definition. As founder and PM, I have been responsible not only for what the product does but for the decisions about what it does not do, at least not yet. This means living with the tension between the full vision and the scoped reality of an MVP.</p>
+                        <p>One of the most important lessons has been learning to separate the product ambition from the launch product. The long-term vision for LUMIT is expansive, but the launch product must solve a specific problem for a specific user group with enough depth to matter. Holding that line requires constant discipline, especially when every conversation with potential users reveals another valuable feature that could be built.</p>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleReadMore('content-1', this)" aria-expanded="false">Read more</button>
+                </div>
+
+                <div class="bordered-block">
+                    <h3>On Problem Validation</h3>
+                    <div class="expandable-content truncated" id="content-2">
+                        <p>The research process reinforced something that is easy to state but difficult to internalize: the problem you think exists is not necessarily the problem users experience. Initial assumptions about what students struggle with were refined, and in some cases replaced, by what the research actually surfaced. The gap between content knowledge and structured answer presentation was real, but its specific shape, its relationship to marking scheme awareness, and its emotional dimension for students facing high-stakes examinations were all more nuanced than early hypotheses suggested.</p>
+                        <p>This has made me a stronger advocate for research that is genuinely open to being wrong. Confirmation-seeking research is easy to conduct and dangerous to rely on. The most valuable insights from LUMIT's research came from listening to what did not fit the initial framework.</p>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleReadMore('content-2', this)" aria-expanded="false">Read more</button>
+                </div>
+
+                <div class="bordered-block">
+                    <h3>On Working Under Constraints</h3>
+                    <div class="expandable-content truncated" id="content-3">
+                        <p>Resource constraints shaped LUMIT in ways that I now recognize as product-defining rather than merely limiting. The decision to focus on Android only, to launch with six subjects, to use existing AI infrastructure rather than building proprietary models, and to run a lean engineering operation through vetted contractors were not compromises made reluctantly. They were strategic choices that allowed the product to exist at all at this stage.</p>
+                        <p>What I have learned is that constraints, when accepted early and internalized fully, become a framework for clarity. They eliminate options that are not genuinely available and force sharper thinking about the options that remain. The product is better for having been built within real limits rather than designed as though resources were unlimited.</p>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleReadMore('content-3', this)" aria-expanded="false">Read more</button>
+                </div>
+
+                <div class="bordered-block">
+                    <h3>On AI as a Product Concern</h3>
+                    <div class="expandable-content truncated" id="content-4">
+                        <p>LUMIT depends on AI evaluation accuracy, and that dependency has shaped how I think about AI in product management. AI reliability is not purely a technical problem to be solved by engineering. It is a product concern that affects user trust, the perceived value of feedback, and ultimately whether students and parents believe the product is worth paying for.</p>
+                        <p>This has meant treating evaluation accuracy as the primary quality metric, with pre-launch validation against human marker scores as a non-negotiable gate. It has also meant designing the product experience to set appropriate expectations: the AI is positioned as a practice and improvement tool, not as a replacement for teacher judgment. Managing that perception is a product decision, not a technical one.</p>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleReadMore('content-4', this)" aria-expanded="false">Read more</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="next-steps" aria-labelledby="next-heading">
+            <div class="section-header">
+                <p class="section-tag">Next Steps</p>
+                <h2 id="next-heading">Planned Roadmap</h2>
+                <p>
+                    LUMIT is currently pre-launch. These are the planned next steps toward public release.
+                </p>
+            </div>
+
+            <div class="bordered-block">
+                <h3>Current Status</h3>
+                <p>LUMIT has a functional web demo, defined product requirements, documented product architecture and feature direction, and a validated market opportunity. The Android MVP is in development, with a planned closed beta and subsequent public launch.</p>
+            </div>
+
+            <div class="bordered-block" style="margin-top: 1.5rem;">
+                <h3>Planned Milestones</h3>
+                <ul>
+                    <li>Complete AI evaluation accuracy validation against human marker scores</li>
+                    <li>Continue product infrastructure development</li>
+                    <li>Build the Android MVP</li>
+                    <li>Complete internal QA</li>
+                    <li>Run closed beta testing with approximately 50 to 100 secondary school students</li>
+                    <li>Iterate based on beta feedback</li>
+                    <li>Expand the verified question bank</li>
+                    <li>Integrate localized payment infrastructure</li>
+                    <li>Prepare for public launch</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="case-footer" role="contentinfo">
+        <p class="copyright">&copy; <span id="currentYear"></span> Ayomide Ayodele. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const body = document.body;
+        const themeToggleDesktop = document.getElementById('themeToggleDesktop');
+        const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        function getPreferredTheme() {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark') return 'dark';
+            if (saved === 'light') return 'light';
+            if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+            return 'light';
+        }
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+                body.classList.remove('light-mode');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        applyTheme(getPreferredTheme());
+
+        function toggleTheme() {
+            const isDark = body.classList.contains('dark-mode');
+            applyTheme(isDark ? 'light' : 'dark');
+        }
+
+        themeToggleDesktop.addEventListener('click', toggleTheme);
+        mobileThemeToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleTheme();
+        });
+
+        hamburgerBtn.addEventListener('click', () => {
+            const expanded = hamburgerBtn.getAttribute('aria-expanded') === 'true';
+            hamburgerBtn.setAttribute('aria-expanded', !expanded);
+            mobileMenu.classList.toggle('open');
+            if (!expanded) {
+                mobileMenu.querySelector('a')?.focus();
+            }
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && e.target !== hamburgerBtn && !hamburgerBtn.contains(e.target)) {
+                mobileMenu.classList.remove('open');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.case-nav-link');
+        const caseNav = document.getElementById('caseNav');
+
+        function updateActiveNav() {
+            if (window.innerWidth < 768) return;
+            let currentId = '';
+            const navHeight = caseNav ? caseNav.offsetHeight + 52 : 52;
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - navHeight - 20;
+                if (window.scrollY >= sectionTop) {
+                    currentId = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const navHeight = caseNav ? caseNav.offsetHeight + 52 : 52;
+                    const top = target.offsetTop - navHeight;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        window.toggleReadMore = function(contentId, btn) {
+            const content = document.getElementById(contentId);
+            const isTruncated = content.classList.contains('truncated');
+            if (isTruncated) {
+                content.classList.remove('truncated');
+                btn.textContent = 'Read less';
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                content.classList.add('truncated');
+                btn.textContent = 'Read more';
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        };
+
+        function updateExpandableFades() {
+            document.querySelectorAll('.expandable-content.truncated').forEach(el => {
+                el.style.display = 'none';
+                el.offsetHeight;
+                el.style.display = '';
+            });
+        }
+        window.addEventListener('resize', updateExpandableFades, { passive: true });
+
+        (function() {
+            const participantCountEl = document.getElementById('participantCount');
+            if (!participantCountEl) return;
+            const targetValue = parseInt(participantCountEl.getAttribute('data-target'), 10);
+            const suffix = participantCountEl.getAttribute('data-suffix') || '';
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let hasAnimated = false;
+
+            function animateCount() {
+                if (hasAnimated) return;
+                if (prefersReducedMotion) {
+                    participantCountEl.textContent = targetValue + suffix;
+                    hasAnimated = true;
+                    return;
+                }
+                hasAnimated = true;
+                const startValue = 20;
+                const duration = 1500;
+                const startTime = performance.now();
+
+                function easeOutCubic(t) {
+                    return 1 - Math.pow(1 - t, 3);
+                }
+
+                function update(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const easedProgress = easeOutCubic(progress);
+                    const currentValue = Math.round(startValue + (targetValue - startValue) * easedProgress);
+                    participantCountEl.textContent = currentValue + suffix;
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        participantCountEl.textContent = targetValue + suffix;
+                    }
+                }
+
+                requestAnimationFrame(update);
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCount();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            observer.observe(participantCountEl);
+        })();
+    </script>
+</body>
+</html>
